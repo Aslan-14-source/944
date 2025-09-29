@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Saat</title>
+</head>
+
+<body>
+    <h1 id="clock">0:00</h1>
+
+    <script>
+        let minutes = 0;
+        let seconds = 0;
+
+        function updateClock() {
+            seconds++;
+
+            if (seconds === 60) {
+                seconds = 0;
+                minutes++;
+            }
+
+            let sec = seconds < 10 ? "0" + seconds : seconds;
+
+            document.getElementById("clock").textContent = `${minutes}:${sec}`;
+        }
+
+        setInterval(updateClock, 1000);
+    </script>
+</body>
+
+</html>
